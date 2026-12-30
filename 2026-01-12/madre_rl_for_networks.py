@@ -100,7 +100,7 @@ gymnasium.register_envs(ale_py)
 
 # Selection of the environment
 #Full list of Atari games environment at https://ale.farama.org/environments/
-environment_name = "Breakout" # @param ["Pong", "Breakout", "MontezumaRevenge","MsPacman","SpaceInvaders"]
+environment_name = "SpaceInvaders" # @param ["Pong", "Breakout", "MontezumaRevenge","MsPacman","SpaceInvaders"]
 save_model = True #True # @param {type:"boolean"}
 
 # Hyperparameters.
@@ -108,9 +108,17 @@ resume_from_model = "" # leave empty to build a new model from sratch "Breakout.
 load_buffer = False
 resume_from_buffer = ""
 first_episode = 0
-cur_frame = 185908
+cur_frame = 0
 
-num_episodes = 10000 # @param {type:"integer"}
+
+# resume_from_model = "Breakout_1797931363.4188864-episode-6000.keras" # leave empty to build a new model from sratch "Breakout.keras"
+# load_buffer = True
+# resume_from_buffer = "Breakout_1797931363_buffer.pickle"
+# first_episode = 6000
+# cur_frame = 185908
+
+
+num_episodes = 25000 # @param {type:"integer"}
 epsilon = 1.0 # @param {type:"number"}
 epsilon_decay_rate = 1.1e-6 # @param {type:"number"}
 batch_size = 32 # @param {type:"integer"}
@@ -213,7 +221,7 @@ target_nn = create_q_model()
 
 if resume_from_model != "":
   load_model(resume_from_model)
-  epsilon = 0.807
+  epsilon = 0.01
   
 # Loss function and optimizer.
 loss_fn = tf.keras.losses.Huber()
@@ -329,7 +337,7 @@ for episode in range(first_episode, num_episodes + 1):
   elapsed_time = round_time - start_time
 
   with open(csv_file_name, 'a', encoding='UTF8') as fd:
-    csv_data = [episode, cur_frame, float(loss), reward, epsilon, previous_round_time, elapsed_time]
+    csv_data = [episode, cur_frame, float(loss), np.mean(last_100_ep_rewards), epsilon, previous_round_time, elapsed_time]
     writer = csv.writer(fd)
     writer.writerow(csv_data)
     
