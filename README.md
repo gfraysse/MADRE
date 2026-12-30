@@ -21,7 +21,7 @@ pip install -r requirements.txt
 ```
 
 ### Training of Q-Learning and SARSA agents on Minigrid
-[![Training of Q-Learning Agent on Minigrid "Empty" environment]()](video/Empty-episode-20.mp4)
+[![Training of Q-Learning Agent on Minigrid "Empty" environment]()](https://github.com/gfraysse/MADRE/raw/refs/heads/main/video/Empty-episode-20.mp4)
 
 Two options here: a Notebook and a Python script. The python script has an additional feature, it displays the State/Action table using ncurses in the terminal.
 
@@ -67,4 +67,4 @@ python madre_rl_for_networks.py
 
 Opening [webpage.html](webpage.html) in a browser will display the video recordings showing the performance of the DQN agent after different stages of training.
 
-Example after 6000 steps on Breakout: [![video/Breakout-episode-6000.mp4]()](video/Breakout-episode-6000.mp4).
+Example after 6000 steps on Breakout: [![video/Breakout-episode-6000.mp4]()](https://github.com/gfraysse/MADRE/raw/refs/heads/main/video/Breakout-episode-6000.mp4).
