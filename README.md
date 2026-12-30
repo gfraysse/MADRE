@@ -67,4 +67,4 @@ python madre_rl_for_networks.py
 
 Opening [webpage.html](webpage.html) in a browser will display the video recordings showing the performance of the DQN agent after different stages of training.
 
-Example after 6000 steps on Breakout: [![video/Breakout-episode-6000.mp4]()](https://github.com/gfraysse/MADRE/raw/refs/heads/main/video/Breakout-episode-6000.mp4).
+Example after 6000 steps on Breakout: [![video/Breakout-episode-6000.mp4]()](https://raw.githubusercontent.com/gfraysse/MADRE/main/video/Breakout-episode-6000.mp4).
